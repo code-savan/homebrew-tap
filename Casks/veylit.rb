@@ -4,7 +4,7 @@ cask "veylit" do
 
   url "https://github.com/code-savan/veylit/releases/download/v#{version}/Veylit.dmg"
   name "Veylit"
-  desc "Dynamic Island for the Mac: music, focus, files and sending to Windows PCs"
+  desc "Dynamic Island for music, focus, files and sending files to Windows PCs"
   homepage "https://github.com/code-savan/veylit"
 
   livecheck do
@@ -13,15 +13,14 @@ cask "veylit" do
   end
 
   auto_updates true
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Veylit.app"
 
   # Veylit is self-signed rather than notarised through Apple's paid programme.
   # Clear the download quarantine flag so it opens without the Gatekeeper prompt.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Veylit.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Veylit.app"]
   end
 
   uninstall quit: "app.veylit.mac"

@@ -1,6 +1,6 @@
 cask "veylit" do
-  version "2.3.0"
-  sha256 "451128f9878807b35654037f71210f53bf574200373476bf3de35095cd034cbc"
+  version "2.4.0"
+  sha256 "7d987ebfb92f03110896c478d94ad61939531b0cd06ae104ee6a4ea5dd12f81a"
 
   url "https://github.com/code-savan/veylit/releases/download/v#{version}/Veylit.dmg"
   name "Veylit"
